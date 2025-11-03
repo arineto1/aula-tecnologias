@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aula: O Futuro é Agora! 🚀 (Completo)</title>
+    <!-- Carrega o Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Importa a fonte Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Estilos customizados -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0f172a; /* bg-slate-900 */
+            color: #cbd5e1; /* text-slate-300 */
+        }
+        
+        /* Estilos para os botões do quiz */
+        .answer-btn {
+            transition: all 0.2s ease-in-out;
+            border: 1px solid #334155; /* border-slate-700 */
+        }
+        
+        .answer-btn:hover:not(:disabled) {
+            background-color: #334155; /* hover:bg-slate-700 */
+            border-color: #5eead4; /* hover:border-teal-300 */
+        }
+        
+        .answer-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        /* Classes de feedback do quiz */
+        .correct {
+            background-color: #22c55e !important; /* bg-green-500 */
+            border-color: #22c55e !important;
+            color: white !important;
+            font-weight: 600;
+            transform: scale(1.02);
+        }
+        
+        .incorrect {
+            background-color: #ef4444 !important; /* bg-red-500 */
+            border-color: #ef4444 !important;
+            color: white !important;
+            font-weight: 600;
+        }
+        
+        /* Efeito de gradiente no título */
+        .text-gradient {
+            background: linear-gradient(to right, #5eead4, #6366f1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Destaque do link ativo na navbar */
+        .nav-link.active {
+            color: #5eead4; /* text-teal-300 */
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- CABEÇALHO DE NAVEGAÇÃO -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-slate-900/80 backdrop-blur-md shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Título/Logo -->
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="#hero" class="text-white text-xl font-bold">O Futuro é Agora! 🚀</a>
+                </div>
+                
+                <!-- Links Desktop -->
+                <nav class="hidden md:flex md:space-x-8">
+                    <a href="#part1" class="nav-link text-gray-300 hover:text-teal-300 transition-colors px-3 py-2 rounded-md text-sm font-medium">Parte 1: Tecnologias</a>
+                    <a href="#part2" class="nav-link text-gray-300 hover:text-teal-300 transition-colors px-3 py-2 rounded-md text-sm font-medium">Parte 2: Empregos</a>
+                    <a href="#part3" class="nav-link text-gray-300 hover:text-teal-300 transition-colors px-3 py-2 rounded-md text-sm font-medium">Parte 3: Quiz</a>
+                    <a href="#part4" class="nav-link text-gray-300 hover:text-teal-300 transition-colors px-3 py-2 rounded-md text-sm font-medium">Parte 4: Reflexão</a>
+                </nav>
+
+                <!-- Botão Menu Mobile -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-button" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-white hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-white">
+                        <span class="sr-only">Abrir menu principal</span>
+                        <!-- Ícone Hamburger -->
+                        <svg id="menu-icon-open" class="block h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                        <!-- Ícone X (fechar) -->
+                        <svg id="menu-icon-close" class="hidden h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menu Mobile (escondido por padrão) -->
+        <div id="mobile-menu" class="hidden md:hidden">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#part1" class="nav-link text-gray-300 hover:text-teal-300 block px-3 py-2 rounded-md text-base font-medium">Parte 1: Tecnologias</a>
+                <a href="#part2" class="nav-link text-gray-300 hover:text-teal-300 block px-3 py-2 rounded-md text-base font-medium">Parte 2: Empregos</a>
+                <a href="#part3" class="nav-link text-gray-300 hover:text-teal-300 block px-3 py-2 rounded-md text-base font-medium">Parte 3: Quiz</a>
+                <a href="#part4" class="nav-link text-gray-300 hover:text-teal-300 block px-3 py-2 rounded-md text-base font-medium">Parte 4: Reflexão</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main>
+
+        <!-- SEÇÃO 1: BOAS-VINDAS -->
+        <section id="hero" class="pt-32 pb-16 px-4">
+            <div class="max-w-4xl mx-auto text-center">
+                <h1 class="text-4xl md:text-6xl font-extrabold text-white">
+                    Aula: O <span class="text-gradient">Futuro é Agora!</span> 🚀
+                </h1>
+                <p class="mt-6 text-lg md:text-xl text-slate-300 max-w-3xl mx-auto">
+                    Ei! Bem-vindo(a)! Quando você ouve "tecnologias do futuro", talvez pense em carros voadores. Mas a verdade é que o futuro já está aqui. Ele está nos filtros do TikTok, nas recomendações da Netflix e nos games que você joga.
+                </p>
+                <p class="mt-4 text-lg md:text-xl text-slate-300 max-w-3xl mx-auto">
+                    Esta aula é seu "mapa" para entender essa mudança e começar a pensar sobre o *seu* lugar nesse novo mundo. Vamos lá?
+                </p>
+            </div>
+
+            <!-- Instruções -->
+            <div class="max-w-5xl mx-auto mt-16">
+                <h2 class="text-2xl font-bold text-white text-center mb-8">Como usar este site (É fácil!)</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-left">
+                    <!-- Passo 1 -->
+                    <div class="bg-slate-800 p-6 rounded-xl shadow-lg border border-slate-700">
+                        <div class="flex items-center space-x-4">
+                            <span class="flex-shrink-0 w-12 h-12 bg-teal-500/20 text-teal-300 rounded-full flex items-center justify-center text-xl font-bold">1</span>
+                            <h3 class="text-lg font-semibold text-white">Leia e Explore</h3>
+                        </div>
+                        <p class="mt-4 text-slate-400">
+                            Leia com calma as Partes 1 (Tecnologias) e 2 (Empregos). Preste atenção nas analogias para tudo fazer sentido.
+                        </p>
+                    </div>
+                    <!-- Passo 2 -->
+                    <div class="bg-slate-800 p-6 rounded-xl shadow-lg border border-slate-700">
+                        <div class="flex items-center space-x-4">
+                            <span class="flex-shrink-0 w-12 h-12 bg-teal-500/20 text-teal-300 rounded-full flex items-center justify-center text-xl font-bold">2</span>
+                            <h3 class="text-lg font-semibold text-white">Faça o Teste Rápido</h3>
+                        </div>
+                        <p class="mt-4 text-slate-400">
+                            Responda ao quiz interativo no final (Parte 3) para testar o que você aprendeu. Não vale nota, é só para você!
+                        </p>
+                    </div>
+                    <!-- Passo 3 -->
+                    <div class="bg-slate-800 p-6 rounded-xl shadow-lg border border-slate-700">
+                        <div class="flex items-center space-x-4">
+                            <span class="flex-shrink-0 w-12 h-12 bg-teal-500/20 text-teal-300 rounded-full flex items-center justify-center text-xl font-bold">3</span>
+                            <h3 class="text-lg font-semibold text-white">Prepare-se para a Aula</h3>
+                        </div>
+                        <p class="mt-4 text-slate-400">
+                            Pegue seu caderno, leia as "Perguntas para Refletir" (Parte 4) e escreva suas respostas para levar à próxima aula presencial.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 2: PARTE 1 - TECNOLOGIAS (CONTEÚDO EXPANDIDO) -->
+        <section id="part1" class="py-20 px-4 bg-slate-900/70">
+            <div class="max-w-7xl mx-auto">
+                <h2 class="text-3xl md:text-4xl font-extrabold text-white text-center">
+                    <span class="text-gradient">PARTE 1:</span> 5 Tecnologias que Vão Mudar o Jogo
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-12">
+                    
+                    <!-- Card 1: IA Generativa (Expandido) -->
+                    <div class="flex flex-col bg-slate-800 rounded-xl shadow-2xl overflow-hidden border border-slate-700 transform transition duration-300 hover:scale-[1.03] hover:shadow-teal-500/20">
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-white">1. Inteligência Artificial (IA) Generativa</h3>
+                            <p class="mt-4 text-sm font-semibold uppercase text-teal-400">O que é?</p>
+                            <p class="mt-2 text-slate-300">Um tipo de IA que foi treinada com uma quantidade massiva de dados (como toda a internet) para *criar* (ou "gerar") coisas totalmente novas que parecem feitas por humanos: textos, imagens, músicas ou códigos de computador.</p>
+                            
+                            <p class="mt-4 text-sm font-semibold uppercase text-teal-400">Analogia (Para Entender):</p>
+                            <blockquote class="mt-2 pl-4 border-l-4 border-teal-500 text-slate-300 italic">
+                                "Pense na IA Generativa como o **'autocompletar' mais inteligente do universo**. Ela leu bilhões de livros e viu trilhões de fotos. Quando você faz um pedido, ela não *copia* nada, ela vai *prevendo* a próxima palavra ou pixel mais provável, com base em tudo que aprendeu, até criar uma resposta completa e original."
+                            </blockquote>
+                            
+                            <p class="mt-4 text-sm font-semibold uppercase text-teal-400">Exemplo Prático:</p>
+                            <p class="mt-2 text-slate-300">O **ChatGPT** para tirar dúvidas ou resumir textos; o **Midjourney** ou **DALL-E** para criar imagens a partir de texto; o **GitHub Copilot** que ajuda programadores a escrever código; e até filtros do Instagram que mudam seu rosto em tempo real.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Card 2: CRISPR-Cas9 (Expandido) -->
+                    <div class="flex flex-col bg-slate-800 rounded-xl shadow-2xl overflow-hidden border border-slate-700 transform transition duration-300 hover:scale-[1.03] hover:shadow-teal-500/20">
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-white">2. Edição de Genes (CRISPR-Cas9)</h3>
+                            <p class="mt-4 text-sm font-semibold uppercase text-teal-400">O que é?</p>
+                            <p class="mt-2 text-slate-300">Uma tecnologia de "edição de genoma" que permite aos cientistas encontrar um pedaço *exato* do DNA (o manual de instruções de um ser vivo) e fazer uma mudança precisa: cortar, deletar ou substituir um gene específico.</p>
+                            
+                            <p class="mt-4 text-sm font-semibold uppercase text-teal-400">Analogia (Para Entender):</p>
+                            <blockquote class="mt-2 pl-4 border-l-4 border-teal-500 text-slate-300 italic">
+                                "Pense no DNA como uma enciclopédia gigante de 3 bilhões de letras. O CRISPR é como uma **'tesoura molecular' com um GPS superpreciso**. O 'GPS' (uma molécula de RNA guia) localiza uma única palavra errada (gene com defeito), e a 'tesoura' (a enzima Cas9) corta o DNA exatamente naquele lugar, permitindo que os cientistas colem a palavra correta."
+                            </blockquote>
+                            
+                            <p class="mt-4 text-sm font-semibold uppercase text-teal-400">Exemplo Prático:</p>
+                            <p class="mt-2 text-slate-300">Já existem tratamentos aprovados para **curar doenças genéticas graves**, como a anemia falciforme. Também é usado na agricultura para criar plantas mais resistentes à seca ou pragas. Abre um debate ético sobre "bebês projetados".</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Card 3: Internet das Coisas (IoT) (Expandido) -->
+                    <div class="flex flex-col bg-slate-800 rounded-xl shadow-2xl overflow-hidden border border-slate-700 transform transition duration-300 hover:scale-[1.03] hover:shadow-teal-500/20">
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-white">3. Internet das Coisas (IoT)</h3>
+                            <p class="mt-4 text-sm font-semibold uppercase text-teal-400">O que é?</p>
+                            <p class="mt-2 text-slate-300">A rede de bilhões de objetos físicos do dia a dia (lâmpadas, geladeiras, carros, tênis, máquinas de fábrica) que foram equipados com sensores, software e conexão com a internet, permitindo que eles coletem e troquem dados.</p>
+                            
+                            <p class="mt-4 text-sm font-semibold uppercase text-teal-400">Analogia (Para Entender):</p>
+                            <blockquote class="mt-2 pl-4 border-l-4 border-teal-500 text-slate-300 italic">
+                                "É como **dar 'sentidos' (sensores) e uma 'voz' (internet) para coisas 'burras'**. Um tênis com IoT 'sente' seu tipo de pisada e manda os dados para um app. Uma turbina de avião 'sente' uma vibração estranha e 'avisa' o mecânico antes de quebrar. É o mundo físico e o digital se fundindo."
+                            </blockquote>
+                            
+                            <p class="mt-4 text-sm font-semibold uppercase text-teal-400">Exemplo Prático:</p>
+                            <p class="mt-2 text-slate-300">Seu **smartwatch** (sensor de batimentos). Em "Cidades Inteligentes", são semáforos que 'sentem' o trânsito e mudam de cor, ou lixeiras que 'avisam' quando estão cheias. O risco é a privacidade: sua geladeira pode 'saber' mais sobre sua dieta que você.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Card 4: Computação Quântica (Expandido) -->
+                    <div class="flex flex-col bg-slate-800 rounded-xl shadow-2xl overflow-hidden border border-slate-700 transform transition duration-300 hover:scale-[1.03] hover:shadow-teal-500/20">
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-white">4. Computação Quântica</h3>
+                            <p class="mt-4 text-sm font-semibold uppercase text-teal-400">O que é?</p>
+                            <p class="mt-2 text-slate-300">Um tipo de computador radicalmente novo que não usa "bits" (0 ou 1). Ele usa "qubits", que se aproveitam da física quântica para existir em múltiplos estados ao mesmo tempo (0 *e* 1), permitindo processar um volume gigantesco de informações em paralelo.</p>
+                            
+                            <p class="mt-4 text-sm font-semibold uppercase text-teal-400">Analogia (Para Entender):</p>
+                            <blockquote class="mt-2 pl-4 border-l-4 border-teal-500 text-slate-300 italic">
+                                "Um computador normal é como tentar achar a saída de um labirinto testando **um caminho de cada vez**. Se errar, volta tudo. Um computador quântico é como se ele pudesse **testar *todos* os caminhos do labirinto ao mesmo tempo**."
+                            </blockquote>
+                            
+                            <p class="mt-4 text-sm font-semibold uppercase text-teal-400">Exemplo Prático:</p>
+                            <p class="mt-2 text-slate-300">**Não vai substituir seu celular**. Será usado para problemas gigantescos: **descobrir novos remédios e vacinas** em meses (em vez de décadas), criar novos materiais super-resistentes ou quebrar as criptografias mais difíceis do mundo (um risco enorme).</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Card 5: Hidrogênio Verde (Expandido) -->
+                    <div class="flex flex-col bg-slate-800 rounded-xl shadow-2xl overflow-hidden border border-slate-700 transform transition duration-300 hover:scale-[1.03] hover:shadow-teal-500/20">
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-white">5. Hidrogênio Verde</h3>
+                            <p class="mt-4 text-sm font-semibold uppercase text-teal-400">O que é?</p>
+                            <p class="mt-2 text-slate-300">Um combustível 100% limpo, produzido pelo processo de "eletrólise". Isso significa usar energia "verde" (solar ou eólica) para dar um choque na água (H₂O), quebrando a molécula e separando o Hidrogênio (H₂) do Oxigênio (O₂). Esse H₂ é armazenado e usado como energia.</p>
+                            
+                            <p class="mt-4 text-sm font-semibold uppercase text-teal-400">Analogia (Para Entender):</p>
+                            <blockquote class="mt-2 pl-4 border-l-4 border-teal-500 text-slate-300 italic">
+                                "É como uma **'bateria recarregável' para o planeta**. Pense na energia solar: ela só funciona de dia. O Hidrogênio Verde permite 'guardar' essa energia solar: você usa a energia que sobra de dia para criar o hidrogênio, e usa ele de noite. O melhor: a 'fumaça' que sai quando você o queima é só vapor de água limpo."
+                            </blockquote>
+                            
+                            <p class="mt-4 text-sm font-semibold uppercase text-teal-400">Exemplo Prático:</p>
+                            <p class="mt-2 text-slate-300">Abastecer **caminhões de carga, navios gigantes e aviões**, que não podem usar baterias elétricas (são muito pesadas e demoram a carregar). Também é crucial para "limpar" indústrias que hoje poluem muito, como a de aço e cimento.</p>
+                        </div>
+                    </div>
+                    
+                </div> <!-- Fim do grid -->
+            </div>
+        </section>
+
+
+        <!-- SEÇÃO 3: PARTE 2 - EMPREGOS (CONTEÚDO EXPANDIDO) -->
+        <section id="part2" class="py-20 px-4">
+            <div class="max-w-7xl mx-auto">
+                <h2 class="text-3xl md:text-4xl font-extrabold text-white text-center">
+                    <span class="text-gradient">PARTE 2:</span> 5 Empregos do Futuro
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-12">
+                    
+                    <!-- Card 1: Eng. de Prompt (Expandido) -->
+                    <div class="flex flex-col bg-slate-800 rounded-xl shadow-2xl overflow-hidden border border-slate-700 transform transition duration-300 hover:scale-[1.03] hover:shadow-indigo-500/20">
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-white">1. Engenheiro(a) de Prompt</h3>
+                            <p class="mt-4 text-sm font-semibold uppercase text-indigo-400">O que faz?</p>
+                            <p class="mt-2 text-slate-300">Um(a) especialista em "conversar" com IAs Generativas. Ele(a) cria, testa e refina as instruções ("prompts") para fazer a IA gerar as melhores, mais precisas e mais criativas respostas. É uma mistura de programador, psicólogo e escritor.</p>
+                            
+                            <p class="mt-4 text-sm font-semibold uppercase text-indigo-400">Analogia (Para Entender):</p>
+                            <blockquote class="mt-2 pl-4 border-l-4 border-indigo-500 text-slate-300 italic">
+                                "Pense na IA como um **ator genial, mas que precisa de um bom diretor**. O Engenheiro de Prompt é o diretor. Se você diz "atue triste" (prompt ruim), o ator pode chorar demais. Se você diz "seu personagem acabou de perder, mas finja estar feliz na frente dos outros" (prompt bom), o resultado é profundo."
+                            </blockquote>
+                            
+                            <p class="mt-4 text-sm font-semibold uppercase text-indigo-400">Por que vamos precisar?</p>
+                            <p class="mt-2 text-slate-300">Porque "prompt ruim = resultado ruim". Para usar IA em medicina ou direito, não pode haver erro. Esse profissional garante que a IA seja uma ferramenta afiada, e não uma caixa de surpresas.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Card 2: Ética de IA (Expandido) -->
+                    <div class="flex flex-col bg-slate-800 rounded-xl shadow-2xl overflow-hidden border border-slate-700 transform transition duration-300 hover:scale-[1.03] hover:shadow-indigo-500/20">
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-white">2. Especialista em Ética de IA</h3>
+                            <p class="mt-4 text-sm font-semibold uppercase text-indigo-400">O que faz?</p>
+                            <p class="mt-2 text-slate-300">Garante que as IAs sejam usadas de forma justa, segura, transparente e que não prejudiquem as pessoas. Ele(a) investiga se a IA tem "bias" (preconceito) e tenta entender como a IA toma decisões (o problema da "caixa-preta").</p>
+                            
+                            <p class="mt-4 text-sm font-semibold uppercase text-indigo-400">Analogia (Para Entender):</p>
+                            <blockquote class="mt-2 pl-4 border-l-4 border-indigo-500 text-slate-300 italic">
+                                "É o **'fiscal' da tecnologia** ou o **'advogado de defesa da humanidade'**. Enquanto o engenheiro pergunta 'Nós *podemos* fazer uma IA que reconhece rostos?', o ético pergunta '**Devemos* fazer isso? E se ela errar mais com pessoas negras? Quem é o responsável pelo erro?'."
+                            </blockquote>
+                            
+                            <p class="mt-4 text-sm font-semibold uppercase text-indigo-400">Por que vamos precisar?</p>
+                            <p class="mt-2 text-slate-300">Porque a IA aprende com dados humanos, que são cheios de preconceitos. Uma IA treinada com dados antigos de contratação pode "aprender" que só homens são engenheiros e discriminar mulheres.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Card 3: Conselheiro Genético (Expandido) -->
+                    <div class="flex flex-col bg-slate-800 rounded-xl shadow-2xl overflow-hidden border border-slate-700 transform transition duration-300 hover:scale-[1.03] hover:shadow-indigo-500/20">
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-white">3. Conselheiro(a) Genético(a)</h3>
+                            <p class="mt-4 text-sm font-semibold uppercase text-indigo-400">O que faz?</p>
+                            <p class="mt-2 text-slate-300">Um profissional de saúde (meio biólogo, meio psicólogo) que atua como "tradutor" entre a ciência complicada do DNA e os pacientes. Ele(a) explica riscos de doenças hereditárias com base em testes e ajuda as famílias a tomar decisões difíceis.</p>
+                            
+                            <p class="mt-4 text-sm font-semibold uppercase text-indigo-400">Analogia (Para Entender):</p>
+                            <blockquote class="mt-2 pl-4 border-l-4 border-indigo-500 text-slate-300 italic">
+                                "Pense no seu teste de DNA como um **'mapa do tesouro' genético** que mostra onde podem estar alguns 'perigos'. O Conselheiro é o **guia especialista** que 'traduz' o mapa. Ele não toma a decisão por você, mas te ajuda a entender o que significa ter 40% de risco de algo e como lidar com essa informação."
+                            </blockquote>
+                            
+                            <p class="mt-4 text-sm font-semibold uppercase text-indigo-400">Por que vamos precisar?</p>
+                            <p class="mt-2 text-slate-300">Com tecnologias como o CRISPR, teremos que tomar decisões que nossos avós nunca imaginaram (ex: editar um embrião?). Esse profissional nos ajuda a tomar essas decisões éticas sem pânico.</p>
+                        </div>
+                    </div>
+
+                    <!-- Card 4: Arquiteto de IoT (Expandido) -->
+                    <div class="flex flex-col bg-slate-800 rounded-xl shadow-2xl overflow-hidden border border-slate-700 transform transition duration-300 hover:scale-[1.03] hover:shadow-indigo-500/20">
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-white">4. Arquiteto(a) de IoT</h3>
+                            <p class="mt-4 text-sm font-semibold uppercase text-indigo-400">O que faz?</p>
+                            <p class="mt-2 text-slate-300">É o(a) "arquiteto(a)" que *planeja* e *desenha* todo o sistema de IoT de um grande projeto (cidade inteligente, fábrica). Decide quais sensores usar, como vão se comunicar (Wi-Fi, 5G, Bluetooth?), onde os dados vão ser guardados e, o mais importante, como proteger tudo de hackers.</p>
+                            
+                            <p class="mt-4 text-sm font-semibold uppercase text-indigo-400">Analogia (Para Entender):</p>
+                            <blockquote class="mt-2 pl-4 border-l-4 border-indigo-500 text-slate-300 italic">
+                                "Se uma 'Cidade Inteligente' fosse um corpo humano, o Arquiteto de IoT é quem **desenha o sistema nervoso**. Ele(a) decide como os 'olhos' (câmeras) e a 'pele' (sensores de temperatura) vão enviar sinais para o 'cérebro' (servidor central) de forma rápida e segura, sem que ninguém possa 'hackear' seus pensamentos."
+                            </blockquote>
+                            
+                            <p class="mt-4 text-sm font-semibold uppercase text-indigo-400">Por que vamos precisar?</p>
+                            <p class="mt-2 text-slate-300">Porque conectar bilhões de dispositivos sem um plano é um caos. Se o sistema de energia da cidade for hackeado porque uma lâmpada inteligente tinha uma senha fraca, tudo para. Esse profissional garante que o sistema seja inteligente e seguro.</p>
+                        </div>
+                    </div>
+
+                    <!-- Card 5: Gestor de Sustentabilidade (Expandido) -->
+                    <div class="flex flex-col bg-slate-800 rounded-xl shadow-2xl overflow-hidden border border-slate-700 transform transition duration-300 hover:scale-[1.03] hover:shadow-indigo-500/20">
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-white">5. Gestor(a) de Sustentabilidade (ESG)</h3>
+                            <p class="mt-4 text-sm font-semibold uppercase text-indigo-400">O que faz?</p>
+                            <p class="mt-2 text-slate-300">É a pessoa *dentro* de uma empresa responsável por criar e gerenciar o plano "verde" e "social" (conhecido como ESG: Ambiental, Social e Governança). Mede o impacto ambiental (uso de água, poluição) e busca formas de ser mais eficiente, ético e transparente.</p>
+                            
+                            <p class="mt-4 text-sm font-semibold uppercase text-indigo-400">Analogia (Para Entender):</p>
+                            <blockquote class="mt-2 pl-4 border-l-4 border-indigo-500 text-slate-300 italic">
+                                "Pense nesse gestor como o **'Personal Trainer' da empresa**. Ele mede a 'gordura' (poluição), cria um 'treino' (trocar por Hidrogênio Verde), checa a 'saúde social' (se os funcionários são bem tratados) e garante que a empresa 'jogue limpo' (governança)."
+                            </blockquote>
+                            
+                            <p class="mt-4 text-sm font-semibold uppercase text-indigo-400">Por que vamos precisar?</p>
+                            <p class="mt-2 text-slate-300">Porque "ser verde" e "ser justo" deixou de ser "legal" e passou a ser *obrigatório*. Clientes, investidores e leis exigem isso. Esse gestor ajuda a empresa a economizar dinheiro (gastando menos energia) e a construir uma marca que as pessoas respeitam.</p>
+                        </div>
+                    </div>
+
+                </div> <!-- Fim do grid -->
+            </div>
+        </section>
+
+
+        <!-- SEÇÃO 4: PARTE 3 - QUIZ (Pergunta 4 atualizada) -->
+        <section id="part3" class="py-20 px-4 bg-slate-900/70">
+            <div class="max-w-3xl mx-auto">
+                <h2 class="text-3xl md:text-4xl font-extrabold text-white text-center">
+                    <span class="text-gradient">PARTE 3:</span> Teste Rápido: O que você aprendeu?
+                </h2>
+                <div id="quiz-container" class="mt-12 space-y-10">
+
+                    <!-- Pergunta 1 -->
+                    <div class="quiz-question bg-slate-800 p-6 rounded-lg shadow-lg border border-slate-700">
+                        <p class="text-lg font-semibold text-white">1. Qual é a principal função da IA Generativa, de acordo com a analogia do "autocompletar inteligente"?</p>
+                        <div class="mt-4 space-y-3">
+                            <button class="answer-btn w-full text-left p-4 rounded-lg text-slate-300">A. Corrigir erros de digitação no DNA.</button>
+                            <button class="answer-btn w-full text-left p-4 rounded-lg text-slate-300">B. Conectar lâmpadas e geladeiras à internet.</button>
+                            <button class="answer-btn w-full text-left p-4 rounded-lg text-slate-300" data-correct="true">C. Prever a próxima palavra ou pixel para *criar* conteúdo novo.</button>
+                            <button class="answer-btn w-full text-left p-4 rounded-lg text-slate-300">D. Pilotar caminhões de Hidrogênio Verde.</button>
+                        </div>
+                        <div class="feedback-msg hidden mt-4 p-3 rounded-lg text-white font-medium"></div>
+                    </div>
+
+                    <!-- Pergunta 2 -->
+                    <div class="quiz-question bg-slate-800 p-6 rounded-lg shadow-lg border border-slate-700">
+                        <p class="text-lg font-semibold text-white">2. O que faz a tecnologia CRISPR-Cas9?</p>
+                        <div class="mt-4 space-y-3">
+                            <button class="answer-btn w-full text-left p-4 rounded-lg text-slate-300">A. Cria perguntas (prompts) para o ChatGPT.</button>
+                            <button class="answer-btn w-full text-left p-4 rounded-lg text-slate-300" data-correct="true">B. Funciona como uma "tesoura com GPS" para localizar e editar partes específicas do DNA.</button>
+                            <button class="answer-btn w-full text-left p-4 rounded-lg text-slate-300">C. Resolve problemas em labirintos explorando todos os caminhos ao mesmo tempo.</button>
+                            <button class="answer-btn w-full text-left p-4 rounded-lg text-slate-300">D. Mede o impacto ambiental de uma empresa.</button>
+                        </div>
+                        <div class="feedback-msg hidden mt-4 p-3 rounded-lg text-white font-medium"></div>
+                    </div>
+                    
+                    <!-- Pergunta 3 -->
+                    <div class="quiz-question bg-slate-800 p-6 rounded-lg shadow-lg border border-slate-700">
+                        <p class="text-lg font-semibold text-white">3. Qual destes é o melhor exemplo de "Internet das Coisas" (IoT)?</p>
+                        <div class="mt-4 space-y-3">
+                            <button class="answer-btn w-full text-left p-4 rounded-lg text-slate-300">A. Um médico explicando um teste genético.</button>
+                            <button class="answer-btn w-full text-left p-4 rounded-lg text-slate-300" data-correct="true">B. Uma cidade onde os semáforos e as lixeiras estão conectados à internet e tomam decisões sozinhas.</button>
+                            <button class="answer-btn w-full text-left p-4 rounded-lg text-slate-300">C. Um computador quântico descobrindo um novo remédio.</button>
+                            <button class="answer-btn w-full text-left p-4 rounded-lg text-slate-300">D. Um especialista decidindo se uma IA é justa ou preconceituosa.</button>
+                        </div>
+                        <div class="feedback-msg hidden mt-4 p-3 rounded-lg text-white font-medium"></div>
+                    </div>
+
+                    <!-- Pergunta 4 (Atualizada) -->
+                    <div class="quiz-question bg-slate-800 p-6 rounded-lg shadow-lg border border-slate-700">
+                        <p class="text-lg font-semibold text-white">4. Por que um "Engenheiro de Prompt" é necessário?</p>
+                        <div class="mt-4 space-y-3">
+                            <button class="answer-btn w-full text-left p-4 rounded-lg text-slate-300">A. Para garantir que as cidades inteligentes sejam seguras contra hackers.</button>
+                            <button class="answer-btn w-full text-left p-4 rounded-lg text-slate-300">B. Para ajudar os pacientes a entenderem os riscos de doenças genéticas.</button>
+                            <button class="answer-btn w-full text-left p-4 rounded-lg text-slate-300" data-correct="true">C. Porque ele é o "diretor" que sabe dar as instruções exatas (prompts) para a IA gerar resultados úteis e precisos.</button>
+                            <button class="answer-btn w-full text-left p-4 rounded-lg text-slate-300">D. Para criar o combustível limpo quebrando a molécula da água.</button>
+                        </div>
+                        <div class="feedback-msg hidden mt-4 p-3 rounded-lg text-white font-medium"></div>
+                    </div>
+                    
+                    <!-- Pergunta 5 -->
+                    <div class="quiz-question bg-slate-800 p-6 rounded-lg shadow-lg border border-slate-700">
+                        <p class="text-lg font-semibold text-white">5. Qual é a principal pergunta que um "Especialista em Ética de IA" faz?</p>
+                        <div class="mt-4 space-y-3">
+                            <button class="answer-btn w-full text-left p-4 rounded-lg text-slate-300">A. "Como podemos fazer a IA rodar mais rápido?"</button>
+                            <button class="answer-btn w-full text-left p-4 rounded-lg text-slate-300">B. "Quais sensores de IoT devemos comprar?"</button>
+                            <button class="answer-btn w-full text-left p-4 rounded-lg text-slate-300" data-correct="true">C. "Nós *devemos* construir esta IA? Ela é justa, segura e protege as pessoas?"</button>
+                            <button class="answer-btn w-full text-left p-4 rounded-lg text-slate-300">D. "Como podemos usar o CRISPR para curar o câncer?"</button>
+                        </div>
+                        <div class="feedback-msg hidden mt-4 p-3 rounded-lg text-white font-medium"></div>
+                    </div>
+
+                </div> <!-- Fim do quiz-container -->
+
+                <div class="text-center mt-12">
+                    <button id="reset-quiz-btn" class="bg-teal-600 hover:bg-teal-500 text-white font-bold py-3 px-8 rounded-full transition-all duration-300 transform hover:scale-105">
+                        Refazer o Teste
+                    </button>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- SEÇÃO 5: PARTE 4 - REFLEXÃO (Mantida) -->
+        <section id="part4" class="py-20 px-4">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-3xl md:text-4xl font-extrabold text-white text-center">
+                    <span class="text-gradient">PARTE 4:</span> Para Refletir: Perguntas para o Caderno ✏️
+                </h2>
+                <p class="text-center text-lg text-slate-300 mt-4">Agora é com você. Não existe resposta certa ou errada. Anote suas respostas no caderno para levar à aula.</p>
+
+                <div class="mt-12 space-y-6">
+                    <!-- Pergunta 1 -->
+                    <div class="bg-slate-800 p-6 rounded-xl shadow-lg border border-slate-700">
+                        <p class="text-lg font-semibold text-white">
+                            <span class="text-teal-400 font-bold">1. (Ética da IA)</span> Na sua opinião, quem deve ser o responsável por "limpar" a IA (que aprende com a internet cheia de fake news e preconceito): as empresas, o governo ou os usuários? O que pode dar errado em cada caso?
+                        </p>
+                    </div>
+                    <!-- Pergunta 2 -->
+                    <div class="bg-slate-800 p-6 rounded-xl shadow-lg border border-slate-700">
+                        <p class="text-lg font-semibold text-white">
+                            <span class="text-teal-400 font-bold">2. (Ética do CRISPR)</span> Se o CRISPR puder ser usado para "melhorar" características (altura, inteligência) e só os ricos puderem pagar, criando uma "subclasse genética", você acha que deveríamos proibir *qualquer* tipo de melhoria? Qual é o limite?
+                        </p>
+                    </div>
+                    <!-- Pergunta 3 -->
+                    <div class="bg-slate-800 p-6 rounded-xl shadow-lg border border-slate-700">
+                        <p class="text-lg font-semibold text-white">
+                            <span class="text-teal-400 font-bold">3. (Privacidade da IoT)</span> Você estaria disposto a trocar sua privacidade (sensores e câmeras te registrando 24h por dia) por uma "Cidade Inteligente" mais segura e com menos trânsito? Onde você desenha a linha?
+                        </p>
+                    </div>
+                    <!-- Pergunta 4 -->
+                    <div class="bg-slate-800 p-6 rounded-xl shadow-lg border border-slate-700">
+                        <p class="text-lg font-semibold text-white">
+                            <span class="text-teal-400 font-bold">4. (Futuro do Trabalho)</span> Pense em um trabalho que você acha interessante hoje. Se uma IA pudesse fazer 80% desse trabalho, você ainda iria querer esse emprego? Isso muda o que você acha importante aprender na escola?
+                        </p>
+                    </div>
+                    <!-- Pergunta 5 -->
+                    <div class="bg-slate-800 p-6 rounded-xl shadow-lg border border-slate-700">
+                        <p class="text-lg font-semibold text-white">
+                            <span class="text-teal-400 font-bold">5. (Impacto Pessoal)</span> Das 5 tecnologias que você leu, qual delas você acha que tem mais poder para o **BEM**? E qual você acha que tem mais poder para o **MAL**? Por quê?
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- RODAPÉ -->
+    <footer class="text-center py-10 bg-slate-900 border-t border-slate-800">
+        <p class="text-slate-500">Aula de Introdução às Tecnologias do Futuro.</p>
+    </footer>
+
+
+    <!-- SCRIPTS JAVASCRIPT (Sem alterações) -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // --- LÓGICA DO MENU MOBILE (HAMBURGER) ---
+            const menuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const iconOpen = document.getElementById('menu-icon-open');
+            const iconClose = document.getElementById('menu-icon-close');
+
+            menuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+                iconOpen.classList.toggle('hidden');
+                iconClose.classList.toggle('hidden');
+            });
+
+            // Fecha o menu mobile ao clicar em um link
+            mobileMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                    iconOpen.classList.remove('hidden');
+                    iconClose.classList.add('hidden');
+                });
+            });
+
+            
+            // --- LÓGICA DO QUIZ ---
+            const quizContainer = document.getElementById('quiz-container');
+            const questions = quizContainer.querySelectorAll('.quiz-question');
+            const resetButton = document.getElementById('reset-quiz-btn');
+
+            questions.forEach(question => {
+                const buttons = question.querySelectorAll('.answer-btn');
+                const feedbackMsg = question.querySelector('.feedback-msg');
+
+                buttons.forEach(button => {
+                    button.addEventListener('click', () => {
+                        // Desabilita todos os botões desta pergunta
+                        buttons.forEach(btn => btn.disabled = true);
+
+                        // Checa se a resposta está correta
+                        if (button.dataset.correct === 'true') {
+                            button.classList.add('correct');
+                            feedbackMsg.textContent = 'Correto! 🎉';
+                            feedbackMsg.classList.remove('hidden', 'bg-red-500');
+                            feedbackMsg.classList.add('bg-green-500');
+                        } else {
+                            button.classList.add('incorrect');
+                            feedbackMsg.textContent = 'Errado. A resposta correta está marcada em verde.';
+                            feedbackMsg.classList.remove('hidden', 'bg-green-500');
+                            feedbackMsg.classList.add('bg-red-500');
+
+                            // Mostra a resposta correta
+                            const correctButton = question.querySelector('[data-correct="true"]');
+                            correctButton.classList.add('correct');
+                        }
+                    });
+                });
+            });
+
+            // Lógica do botão de Resetar
+            resetButton.addEventListener('click', () => {
+                questions.forEach(question => {
+                    const buttons = question.querySelectorAll('.answer-btn');
+                    const feedbackMsg = question.querySelector('.feedback-msg');
+                    
+                    // Reseta os botões
+                    buttons.forEach(btn => {
+                        btn.disabled = false;
+                        btn.classList.remove('correct', 'incorrect');
+                    });
+                    
+                    // Esconde a mensagem de feedback
+                    feedbackMsg.classList.add('hidden');
+                    feedbackMsg.textContent = '';
+                });
+            });
+
+
+            // --- LÓGICA DE NAVEGAÇÃO ATIVA (SCROLL) ---
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('.nav-link');
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const id = entry.target.getAttribute('id');
+                        
+                        // Remove 'active' de todos
+                        navLinks.forEach(link => {
+                            link.classList.remove('active');
+                            if (link.getAttribute('href') === `#${id}`) {
+                                link.classList.add('active');
+                            }
+                        });
+                    }
+                });
+            }, { rootMargin: '-30% 0px -70% 0px', threshold: 0 }); // Ativa quando a seção está no meio da tela
+
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+        });
+    </script>
+</body>
+</html>
